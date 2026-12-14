@@ -210,6 +210,15 @@ cc_get_woocommerce_by_id <- function(
                 !is.list(x[["value"]]) |
                 length(x[["value"]]) == 1
             ) {
+              if ("setup" %in% names(x[["value"]])) {
+                # Skip - currently unsupported
+                return(NULL)
+              }
+              if (dplyr::n_distinct(lengths(x[["value"]])) > 1) {
+                # Skip - currently unsupported
+                return(NULL)
+              }
+
               ## temp
               temp_df <- x |>
                 as.data.frame() |>
@@ -253,8 +262,13 @@ cc_get_woocommerce_by_id <- function(
                 if (is.null(names(x_value))) {
                   return(NULL)
                 }
-                current_metadata_output_df <- x_value |>
-                  tibble::as_tibble()
+                if (dplyr::n_distinct(lengths(x_value)) > 1) {
+                  return(NULL)
+                  # Skip - currently unsupported
+                } else {
+                  current_metadata_output_df <- x_value |>
+                    tibble::as_tibble()
+                }
 
                 if (nrow(current_metadata_output_df) > 1) {
                   current_metadata_output_df <- x_value |>
