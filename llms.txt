@@ -1238,6 +1238,8 @@ I despise ad-tech, but I’ve got work to do.
   : Get Facebook video insights
 - [`cc_get_ga_event_ratio()`](https://giocomai.github.io/cornucopia/reference/cc_get_ga_event_ratio.md)
   : Calculate the ratio of two Google Analytics events
+- [`cc_get_instagram_account_insights_breakdown()`](https://giocomai.github.io/cornucopia/reference/cc_get_instagram_account_insights_breakdown.md)
+  : Get Instagram account insights with breakdown
 - [`cc_get_instagram_bd_user()`](https://giocomai.github.io/cornucopia/reference/cc_get_instagram_bd_user.md)
   : Retrieve information about a user through Instagram's business
   discovery

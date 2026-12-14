@@ -3,9 +3,24 @@
 For reference, see the [official
 documentation](https://developers.facebook.com/docs/graph-api/reference/v27.0/insights).
 
+N.B. Untested. Currently only
+\[cc_get_instagram_account_insights_breakdown()\] is effectively
+supported.
+
 ## Usage
 
 ``` r
+cc_get_fb_page_insights(
+  metric = c("page_media_view"),
+  start_date = NULL,
+  end_date = NULL,
+  meta_api_version = cornucopia::cc_get_meta_api_version(),
+  cache = TRUE,
+  only_cached = FALSE,
+  fb_page_id = NULL,
+  fb_page_token = NULL
+)
+
 cc_get_fb_page_insights(
   metric = c("page_media_view"),
   start_date = NULL,
@@ -65,3 +80,14 @@ documentation](https://developers.facebook.com/docs/graph-api/reference/v27.0/in
 N.B. Even if not detailed in the documentation "page_impressions\*"
 metrics have been deprecated on 15 November 2025. See [the official
 update](https://developers.facebook.com/docs/platforminsights/page/deprecated-metrics).
+
+For reference, see the [official
+documentation](https://developers.facebook.com/documentation/instagram-platform/api-reference/instagram-user/insights/).
+
+Find the whole list of available metrics in the [dedicated section of
+the official
+documentation](https://developers.facebook.com/documentation/instagram-platform/api-reference/instagram-user/insights/#metrics).
+
+N.B. "impressions" metrics have been deprecated for all versions on
+April 21, 2025. See [the official
+update](https://developers.facebook.com/documentation/instagram-platform/changelog).
